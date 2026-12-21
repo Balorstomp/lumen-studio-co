@@ -27,7 +27,7 @@
   --paper:#F5F4F0;
   --ink:#141412;
   --mute:#5B5B55;
-  --line:rgba(20,20,18,.17);
+  --line:rgba(20,20,18,.12);   /* grid on the off-white base */
   --accent:#FDC8D4;
   --plate-1:#DDDDD6;
   --plate-2:#C6C6BE;
@@ -195,7 +195,7 @@ h2{font-size:clamp(2.9rem,6.4vw,7rem);line-height:.95;text-wrap:balance}
 .offer .cost{grid-column:5 / span 2;font-family:var(--serif);font-size:clamp(2.6rem,5.2vw,5.6rem);line-height:.86;letter-spacing:-.03em;white-space:nowrap}
 .cost small{display:block;font:500 11.5px/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase;min-height:1.45em;margin-bottom:10px}
 .cost.range{font-size:clamp(2.1rem,3.7vw,4rem);line-height:.98}
-.offer.hot{background-color:var(--accent)}
+.offer.hot{background-color:var(--accent);--line:rgba(20,20,18,.17)}
 .offer.hot .mute{color:var(--ink)}
 
 /* ---------- process: each step starts one column further in ---------- */
@@ -217,7 +217,7 @@ h2{font-size:clamp(2.9rem,6.4vw,7rem);line-height:.95;text-wrap:balance}
 .about .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:clamp(28px,3vw,48px)}
 
 /* ---------- booking ---------- */
-.book{background-color:var(--accent);scroll-margin-top:var(--nav)}
+.book{background-color:var(--accent);--line:rgba(20,20,18,.17);scroll-margin-top:var(--nav)}
 .book .top{padding-block:clamp(40px,5vw,72px) clamp(56px,7vw,112px);row-gap:24px}
 .book .top .mono{grid-column:1;padding-top:.9em}
 .book h2{grid-column:2 / span 5;font-size:clamp(3.4rem,10vw,12.5rem);line-height:.86;letter-spacing:-.035em}
