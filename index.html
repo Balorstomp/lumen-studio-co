@@ -55,7 +55,7 @@ body{
 }
 /* the visible grid: same columns the content sits on */
 body,.lined{
-  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);
+  background-image:linear-gradient(to right,var(--grid,var(--line)) 1px,transparent 1px);
   background-size:calc(100% / var(--n)) 100%;
 }
 a{color:inherit}
@@ -257,19 +257,25 @@ footer li a:hover{text-decoration:underline;text-underline-offset:4px}
   .index .scope{font-size:14px}
 }
 @media (max-width:860px){
-  :root{--n:2;--nav:56px;--cell:14px}
+  :root{--n:2;--nav:56px;--cell:16px;--grid:rgba(20,20,18,.075)}   /* fainter: the centre line sits behind text here */
+  footer{--grid:rgba(245,244,240,.1)}
+  p,li{text-wrap:pretty}
+  .mono,.cost small{font-size:12px}
   body{font-size:16.5px}
   .g > *,.hero-info > *,footer .row > *{grid-column:1 / -1!important}
   .nav .logo{grid-column:1!important}
   .nav .nav-cta{grid-column:2!important}
-  .nav nav{position:absolute;top:100%;left:0;right:0;height:46px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .nav nav{position:absolute;top:100%;left:0;right:0;height:46px;border-bottom:1px solid var(--line);background:var(--paper);z-index:-1;transition:transform .35s cubic-bezier(.2,.7,.1,1),visibility 0s}
+  .moved .nav nav{transform:translateY(-101%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.1,1),visibility 0s .35s}
   .nav nav ul{justify-content:space-between}
   .nav nav li{margin:0}
-  .moved .nav nav{visibility:hidden}
   .hero{padding-top:calc(46px + 36px)}
   .hero h1{font-size:clamp(3.1rem,14.6vw,6.4rem);line-height:.93}
-  .hero-info{row-gap:18px}
+  .hero-info{row-gap:6px;padding-bottom:26px}
+  .hero-info a{display:inline-block;padding:14px 0}
   .hero-plate{aspect-ratio:4 / 4.6}
+  .piece .plate{width:100%;max-height:88vh}
+  .plate .note{background:inherit;padding:3px 6px 3px 0;bottom:10px}
   .sec-head .mono,.book .top .mono{padding-top:0}
   .index .name{font-size:clamp(2.9rem,13vw,4.4rem)}
   .index a{row-gap:8px}
@@ -290,13 +296,21 @@ footer li a:hover{text-decoration:underline;text-underline-offset:4px}
   .step:nth-child(even) > *{grid-column:1 / -1!important}
   .step:nth-child(4) p{font-size:inherit}
   .about{row-gap:32px}
-  .about .portrait{grid-column:1 / span 1!important;order:2}
+  .about .portrait{order:2;aspect-ratio:1 / 1;max-height:88vh}
   .about .cols{grid-template-columns:1fr;gap:14px}
   .book h2{font-size:clamp(4rem,20vw,8rem)}
-  .book .pick{min-height:300px}
+  .book .pick{min-height:230px}
   .pick .serif{font-size:clamp(3.6rem,17vw,6rem)}
-  footer .row{row-gap:26px}
+  footer .row{row-gap:20px}
+  footer li a{padding:10px 0;min-width:50%}
   footer .row > :nth-child(3),footer .row > :nth-child(4){grid-column:span 1!important}
+}
+@media (max-width:860px) and (min-width:561px){
+  .p-wide .plate{aspect-ratio:16 / 9}
+  .p-right .plate{aspect-ratio:1 / 1}
+}
+@media (hover:none){
+  .nav-cta:hover{background:var(--accent);color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
@@ -658,9 +672,20 @@ footer li a:hover{text-decoration:underline;text-underline-offset:4px}
   }
   Promise.race([document.fonts.load('100px "Instrument Serif"'), new Promise(r => setTimeout(r, 1200))]).then(reveal, reveal);
 
-  /* Phones: the row of section links shows at the top of the page only */
-  const moved = () => document.documentElement.classList.toggle('moved', scrollY > 30);
-  addEventListener('scroll', moved, { passive: true }); moved();
+  /* Phones: the row of section links hides on the way down and returns on the way up */
+  let lastY = scrollY, holdUntil = 0;
+  const hideLinks = v => document.documentElement.classList.toggle('moved', v);
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (y < 30) hideLinks(false);
+    else if (Date.now() < holdUntil) hideLinks(true);
+    else if (Math.abs(y - lastY) < 6) return;
+    else hideLinks(y > lastY);
+    lastY = y;
+  }, { passive: true });
+  hideLinks(scrollY > 30);
+  /* after tapping a link, keep the row out of the way of the section it lands on */
+  document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) holdUntil = Date.now() + 1800; });
 
   if (still) return;
 
