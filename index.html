@@ -195,6 +195,7 @@ h2{font-size:clamp(2.9rem,6.4vw,7rem);line-height:.95;text-wrap:balance}
 .offer .cost{grid-column:5 / span 2;font-family:var(--serif);font-size:clamp(2.6rem,5.2vw,5.6rem);line-height:.86;letter-spacing:-.03em;white-space:nowrap}
 .cost small{display:block;font:500 11.5px/1.45 var(--mono);letter-spacing:.045em;text-transform:uppercase;min-height:1.45em;margin-bottom:10px}
 .cost.range{font-size:clamp(2.1rem,3.7vw,4rem);line-height:.98}
+.cost .per{font-size:.4em;letter-spacing:0;margin-left:.12em}
 .offer.hot{background-color:var(--accent);--line:rgba(20,20,18,.17)}
 .offer.hot .mute{color:var(--ink)}
 
@@ -292,6 +293,7 @@ footer li a:hover{text-decoration:underline;text-underline-offset:4px}
   .offer .cost{order:2;font-size:clamp(3.4rem,16vw,5rem);padding-top:6px}
   .offer .cost.range{font-size:clamp(2.5rem,11.4vw,4rem)}
   .cost small{min-height:0}
+  .cost small:empty{display:none}
   .step{row-gap:10px}
   .step:nth-child(even) > *{grid-column:1 / -1!important}
   .step:nth-child(4) p{font-size:inherit}
@@ -558,7 +560,7 @@ footer li a:hover{text-decoration:underline;text-underline-offset:4px}
       <div class="offer g">
         <h3>Social retainer</h3>
         <p>Monthly posts, stories and reel covers, with captions and a content calendar. Pricing depends on publishing volume and is scoped on a call.</p>
-        <p class="cost range"><small>A month, scoped on a call</small>$800 to $1,999</p>
+        <p class="cost range"><small aria-hidden="true"></small>$800 to $1,999<span class="per">/month</span></p>
       </div>
     </div>
   </section>
@@ -597,7 +599,7 @@ footer li a:hover{text-decoration:underline;text-underline-offset:4px}
   <section class="book lined" id="book">
     <div class="top g">
       <p class="mono">Book a call</p>
-      <h2>Thirty minutes, free.</h2>
+      <h2>Thirty minutes.</h2>
     </div>
     <div class="bottom g">
       <div class="talk">
@@ -608,10 +610,10 @@ footer li a:hover{text-decoration:underline;text-underline-offset:4px}
           <li>No commitment or payment required.</li>
         </ul>
       </div>
-      <!-- PLACEHOLDER booking link: replace href, then delete the .mono line -->
-      <a class="pick" href="#book" data-placeholder="booking-link">
+      <!-- Booking link: swap the href here when the as6 Cal.com page is ready -->
+      <a class="pick" href="https://cal.com/lumen-studio-co/project-scope-call" target="_blank" rel="noopener">
         <span class="serif">Pick a time</span>
-        <span class="mono">Booking link to come</span>
+        <span class="mono">Opens Cal.com</span>
       </a>
     </div>
   </section>
